@@ -1,0 +1,240 @@
+Build a production-ready AI-Powered Personal Accounting Manager full-stack web application with the following requirements:
+
+🏗 Architecture
+
+Use clean modular architecture:
+
+Backend:
+
+Django + Django REST Framework
+
+PostgreSQL
+
+JWT Authentication
+
+Background tasks with Celery
+
+OpenAI API integration
+
+Separate layers:
+
+models
+
+services
+
+serializers
+
+views
+
+tasks
+
+utils
+
+Frontend:
+
+React (Vite)
+
+Tailwind CSS
+
+Axios
+
+Chart.js or Recharts
+
+Modern responsive dashboard UI
+
+🔐 Authentication
+
+User registration/login
+
+JWT-based auth
+
+Protected routes
+
+User-specific financial data isolation
+
+💾 Core Features
+1️⃣ Transaction Management
+
+CRUD transactions (income/expense)
+
+Fields:
+
+amount
+
+category
+
+date
+
+description
+
+transaction_type
+
+Bulk CSV upload endpoint
+
+Store raw uploaded file
+
+2️⃣ AI Expense Categorization
+
+When CSV uploaded:
+
+Parse transactions
+
+Send uncategorized descriptions to OpenAI
+
+Auto-assign categories
+
+Detect recurring transactions (same amount + vendor pattern)
+
+Save AI confidence score
+
+Create:
+
+Service layer for AI classification
+
+Async processing via Celery
+
+3️⃣ Financial Health Score
+
+Calculate score (0–100) based on:
+
+Savings ratio
+
+Debt-to-income ratio
+
+Emergency fund coverage (months of expenses)
+
+Return:
+
+Score
+
+Risk level (Low / Medium / High)
+
+Improvement suggestions
+
+Create dedicated analytics service module.
+
+4️⃣ Smart Budget Suggestions
+
+Analyze:
+
+Top spending categories
+
+Month-over-month increase
+
+Subscription impact
+
+Generate AI suggestions like:
+
+"You’re spending 28% on dining. Reducing it by 10% saves $120/month."
+
+Store suggestions in DB.
+
+5️⃣ Monthly AI Review Report
+
+Endpoint:
+
+GET /api/reports/monthly/
+
+Generate AI summary including:
+
+Total income
+
+Total expense
+
+Biggest category
+
+Spending trend
+
+Key insights
+
+Return structured JSON + AI narrative summary.
+
+6️⃣ Forecasting (Basic)
+
+Use simple time-series logic:
+
+Calculate 3-month moving average
+
+Predict next month spending
+
+Return prediction confidence
+
+📊 Frontend Pages
+
+Login/Register
+
+Dashboard Overview
+
+Financial Health Score card
+
+Charts:
+
+Spending by category
+
+Income vs Expense trend
+
+Forecast chart
+
+Transactions Page
+
+Table
+
+Filters
+
+CSV upload
+
+AI Insights Page
+
+Budget suggestions
+
+Monthly report
+
+Settings
+
+🎨 UI Requirements
+
+Clean SaaS-style design
+
+Responsive
+
+Dark/light mode toggle
+
+Loading states
+
+Error handling
+
+Toast notifications
+
+🔎 API Endpoints Required
+
+/api/auth/register
+
+/api/auth/login
+
+/api/transactions/
+
+/api/upload/
+
+/api/analytics/health-score/
+
+/api/analytics/forecast/
+
+/api/insights/suggestions/
+
+/api/reports/monthly/
+
+Include OpenAPI/Swagger documentation.
+
+🧪 Extra Requirements
+
+Seed database with sample financial data
+
+Include .env example
+
+Proper error handling
+
+Modular folder structure
+
+Production-ready README
+
+Deployment instructions
